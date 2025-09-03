@@ -76,7 +76,7 @@ class _AugmentedPageState extends State<AugmentedPage> {
         augmentedImage.extentZ, // height
       ),
     );
-    final node = ArCoreNode(shape: cube, position: Vector3(0,-0.1, -0.02));
+    final node = ArCoreNode(shape: cube, position: Vector3(0, -0.1, -0.02));
     arCoreController?.addArCoreNodeToAugmentedImage(node, augmentedImage.index);
   }
 
