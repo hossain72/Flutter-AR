@@ -1,5 +1,7 @@
 
 import 'package:flutter/material.dart';
+import '../ar_flutter_2/object_gestures.dart';
+import '../ar_flutter_2/objects_on_planes.dart';
 import 'screens/augmented_faces.dart';
 import 'screens/augmented_images.dart';
 import 'screens/hello_world.dart';
@@ -22,7 +24,7 @@ class HomeScreen extends StatelessWidget {
       ),
       body: ListView(
         children: <Widget>[
-          ListTile(
+          /*ListTile(
             onTap: () {
               Navigator.of(context)
                   .push(MaterialPageRoute(builder: (context) => HelloWorld()));
@@ -105,6 +107,20 @@ class HomeScreen extends StatelessWidget {
                   builder: (context) => AugmentedFacesScreen()));
             },
             title: Text("Augmented Faces"),
+          ),*/
+          ListTile(
+            onTap: () {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => ObjectGestures()));
+            },
+            title: Text("Object Gestures"),
+          ),
+          ListTile(
+            onTap: () {
+              Navigator.of(context).push(MaterialPageRoute(
+                  builder: (context) => ObjectsOnPlanes()));
+            },
+            title: Text("Objects On Planes"),
           ),
         ],
       ),

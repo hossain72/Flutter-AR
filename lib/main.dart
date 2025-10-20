@@ -1,21 +1,43 @@
-import 'package:arcore_flutter_plugin/arcore_flutter_plugin.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'ar_flutter/app.dart';
 import 'ar_flutter/screens/augmented_images.dart';
+import 'example/login/Provider/auth_provider.dart';
+import 'example/login/page/login_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  print('ARCORE IS AVAILABLE?');
-  print(await ArCoreController.checkArCoreAvailability());
-  print('\nAR SERVICES INSTALLED?');
-  print(await ArCoreController.checkIsArCoreInstalled());
+  // print('ARCORE IS AVAILABLE?');
+  // print(await ArCoreController.checkArCoreAvailability());
+  // print('\nAR SERVICES INSTALLED?');
+  // print(await ArCoreController.checkIsArCoreInstalled());
   //runApp(const MyApp());
   runApp(App());
   //runApp(AugmentedPage());
 }
 
 class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (context) => AuthProvider(),
+      child: MaterialApp(
+        title: 'Login App',
+        theme: ThemeData(
+          primarySwatch: Colors.purple,
+          visualDensity: VisualDensity.adaptivePlatformDensity,
+        ),
+        home: const LoginScreen(),
+        debugShowCheckedModeBanner: false,
+      ),
+    );
+  }
+}
+
+/*class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   // This widget is the root of your application.
@@ -75,4 +97,4 @@ class _MyHomePageState extends State<MyHomePage> {
       ), // This trailing comma makes auto-formatting nicer for build methods.
     );
   }
-}
+}*/

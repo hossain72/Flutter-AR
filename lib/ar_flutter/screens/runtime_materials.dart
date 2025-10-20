@@ -1,3 +1,4 @@
+/*
 import 'dart:math';
 
 import 'package:arcore_flutter_plugin/arcore_flutter_plugin.dart';
@@ -252,3 +253,4 @@ class _SphereControlState extends State<SphereControl> {
     );
   }
 }
+*/

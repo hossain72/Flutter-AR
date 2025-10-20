@@ -1,3 +1,4 @@
+/*
 import 'package:arcore_flutter_plugin/arcore_flutter_plugin.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -61,3 +62,4 @@ class _AutoDetectPlaneState extends State<AutoDetectPlane> {
     super.dispose();
   }
 }
+*/

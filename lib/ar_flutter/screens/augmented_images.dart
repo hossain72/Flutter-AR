@@ -1,3 +1,4 @@
+/*
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:arcore_flutter_plugin/arcore_flutter_plugin.dart';
@@ -59,8 +60,8 @@ class _AugmentedPageState extends State<AugmentedPage> {
         if (!augmentedImagesMap.containsKey(augmentedImage.index)) {
           augmentedImagesMap[augmentedImage.index] = augmentedImage;
           //_addSphere(augmentedImage);
-          _add3DModel(augmentedImage);
-          //_add3DModelWithCustomization(augmentedImage);
+          //_add3DModel(augmentedImage);
+          _add3DModelWithCustomization(augmentedImage);
         }
         break;
 
@@ -97,7 +98,7 @@ class _AugmentedPageState extends State<AugmentedPage> {
       // Create a reference node that loads the GLB model
       final node = ArCoreReferenceNode(
         //name: "my_3d_model_${augmentedImage.index}",
-        object3DFileName: "models/horse.glb",
+        object3DFileName: "assets/models/horse.glb",
         position: Vector3(0, 0, 0), // Position relative to the tracked image
         scale: Vector3(1.0, 1.0, 1.0), // Scale of the model
         rotation: Vector4(0, 0, 0, 0), // Rotation (x, y, z, w quaternion)
@@ -119,17 +120,19 @@ class _AugmentedPageState extends State<AugmentedPage> {
   Future _add3DModelWithCustomization(ArCoreAugmentedImage augmentedImage) async {
     try {
       // Scale the model based on the tracked image size
-      double modelScale = augmentedImage.extentX * 2.0; // Adjust multiplier as needed
+      double modelScale = augmentedImage.extentX; // Adjust multiplier as needed
 
       final node = ArCoreReferenceNode(
         name: "animated_model_${augmentedImage.index}",
         objectUrl: "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/Duck/glTF-Binary/Duck.glb",
-        position: Vector3(0, 0.01, 0), // Slightly above the image
+        //objectUrl: "https://sketchfab-prod-media.s3.amazonaws.com/archives/844ba0cf144a413ea92c779f18912042/glb/d89fccbb65db4484a01834fea2dad6cb/phoenix_bird.glb?AWSAccessKeyId=ASIAZ4EAQ242CZ3FW2EP&Signature=oeGcl70ApQ8N0FF4xUZTApzWqf4%3D&x-amz-security-token=IQoJb3JpZ2luX2VjEE0aCWV1LXdlc3QtMSJIMEYCIQDtrHR5lxK1Dr5OOn7j3HlISUBaa8iIk%2BslbdpCcOmXegIhAMf3f5yfKSr2r8DCQ2TXuyIIQMIz2X6bebM0YP735jvWKroFCLb%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEQABoMNjc4ODc0MzcxODkyIgxp1ulyzRRnSKJN9TMqjgX03VKBtrtO1DY%2ByMLahdVip4%2B9H2u80258N6WiHtibjc4dC09Iqy%2F36QRGGGPQ10y9kgcCvkopzRPlqCs6uq0GFghFtfcKlIIfg6Rrc7tUbQQTtoD9YuMFeIlzHLSmJI4YelWdCZ4tXLNvJbUtn1KoRm8CcfP5ry3KFbu72Y66eiM7sJPlf3PwM7b%2FvFbI4atWX0re0HmJcouJQ6VsZO96zVZ9UWWTzAjxjbdv8T4HP9iTyjAb1LeZXH9mD0uqlrM%2B5Gg7vHvAvwE8W%2B06%2FHt6ExlD%2BGBHXa3OTgAuwG1Vd1w8HdFDwOdvIZCwyq8zPSP2PvIy9n2gDVhgaxTTFVMo1g3Nm6wARfZbcaMviaRXXJj6eODUxdpiTe4FeGJ3f8dpth2edLJPoJnbjFHjH3B4CA9EGRRahaNPIE%2FuLr0iSYx%2Fo4CTGBKlMjIl9HoJCQDazcXHnYHxfxQeqUFDusWVPzJNfRZT40LOvM1MUr8pPsqde6NFZF8e7boB5Gti4hxWXCMVPl4RYgXvu%2BYy1P1TGSAFUD3HpH37PRSGcb%2FG8buuplpT2csVUABdU5LayJrY8uYmGSuGSNH57f4UmAjPhhPYqQ8RPKFI0k7RmYjCtT658bQ82JIsySIExb2b7%2FMNtFG4qnja%2BRhIkBdsEE1T0Xx22L0Mujm%2BHA8992lEuUEApZqUBR0EG0N%2F93%2FrH3iEiggqqxy6HFTyjrSjjn%2FkZmZ28pQMVg0NrmpEBjGz8Os2q07iOwy%2B3nluP23m84aEzt4hj3c5aTjNPAWKLptgOstCR8JqrCovN%2FIOOvw%2B%2FzN0%2FY1e90IYepsm9xz0poepUQYfk5%2FxFtnLqy%2FCOI9BwZVZCGQIzvBBpN%2FbMjkw2735xQY6sAE1yw79sFQw2LTT0E3unaXeqNqbMWwnwloDcXTAsIFxupL0rkanGpNqx0qvyKieEVCSACRBqvWwV%2BWuiSFSI83kiKOP2VfDXu41ZcjXeENftIIaENNaNH%2BVT0CbZjhClnxPqGWwJ%2FKdUFYaUcboVWxGnabR5DC9NCZ6UvhCzFrQaC5Qp9crXOAA5naru7USbnwyydHSGRVNK%2BGtAIMDx00zPgi5xm%2FjGccUQr9v%2FZC2GA%3D%3D&Expires=1757308949",
+        position: Vector3(0, 0, 0.1), // Slightly above the image
         scale: Vector3(modelScale, modelScale, modelScale),
         rotation: Vector4(1, 0, 0, -1.5708), // Rotate 90 degrees around X-axis
       );
 
       arCoreController?.addArCoreNodeToAugmentedImage(node, augmentedImage.index);
+      debugPrint("3D model loaded successfully for image ${augmentedImage.index}");
     } catch (e) {
       debugPrint("Error loading customized 3D model: $e");
     }
@@ -169,3 +172,4 @@ class _AugmentedPageState extends State<AugmentedPage> {
     super.dispose();
   }
 }
+*/
